@@ -9,9 +9,6 @@ TOKEN = os.environ["GITHUB_TOKEN"]
 query = """
 query($userName: String!) {
   user(login: $userName) {
-    repositories(privacy: PUBLIC) {
-      totalCount
-    }
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -38,7 +35,6 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req) as resp:
     data = json.loads(resp.read().decode("utf-8"))["data"]["user"]
 
-repos = data["repositories"]["totalCount"]
 calendar = data["contributionsCollection"]["contributionCalendar"]
 contributions = calendar["totalContributions"]
 
