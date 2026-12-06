@@ -59,7 +59,7 @@ for total in reversed(week_totals):
         break
 
 week_word = "week" if streak == 1 else "weeks"
-new_meta = f"{contributions} contributions  ·  {repos} repositories  ·  {streak} {week_word} streak"
+new_meta = f"{contributions} contributions  ·  {streak} {week_word} streak"
 
 with open("about-card.svg", "r", encoding="utf-8") as f:
     svg = f.read()
